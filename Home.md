@@ -1,0 +1,76 @@
+
+# Shortcuts
+
+## Linting
+
+```bash
+ddev composer lint; ddev composer phpstan;
+```
+
+## Delete DDEV Project
+
+```bash
+ddev delete --omit-snapshot bld-website;
+```
+
+## Snapshots
+
+```bash
+ddev snapshot working_before_migration
+```
+
+
+## Database import export
+
+### Export
+
+```bash
+mysqldump -u username -p -h host dbname --ignore-table=dbname.sys_history --ignore-table=dbname.sys_log | gzip > backup/2022-05-12-backup-live.sql.gz
+```
+```bash
+typo3cms database:export -c Default -e 'cf_*' -e 'cache_*' -e '[bf]e_sessions' -e sys_log | gzip > ~/backup/2022-05-12-backup-live.sql.gz
+```
+
+### Import 
+
+```bash
+gzip -d backup-20100910164109.sql.gz => .sql
+```
+```bash
+mysql --host=host --user=user -p dbname < 2022-08-11-db-for-dev.sql
+```
+```bash
+ddev import-db --src=2022-09-29-backup-live.sql.gz
+```
+
+## Fileadmin import export
+
+```bash
+tar -cvz --exclude='*/_processed_/*' --exclude='*/_temp_/*' -f 2023-03-01-fileadmin-live.tar.gz fileadmin/ uploads/;
+```
+
+```bash
+tar xfvz
+```
+
+```bash
+gzip -d
+```
+
+## Download files from Server
+
+```bash
+wget https://user:pw@domain.com/fileadmin/file.tar.gz
+```
+
+## SQL 
+
+```bash
+SELECT backend_layout, COUNT(backend_layout) as Anzahl, GROUP_CONCAT(uid) as uids FROM `pages` GROUP BY backend_layout;
+```
+
+## SOLR
+
+```bash
+sudo chmod -R 777 .ddev/solr
+```
