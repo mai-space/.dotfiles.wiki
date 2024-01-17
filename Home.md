@@ -67,6 +67,13 @@ wget https://user:pw@domain.com/fileadmin/file.tar.gz
 
 ```bash
 SELECT backend_layout, COUNT(backend_layout) as Anzahl, GROUP_CONCAT(uid) as uids FROM `pages` GROUP BY backend_layout;
+
+SELECT ExtractValue(pi_flexform, '//field[@index="switchableControllerActions"]/value') AS ActionValue, COUNT(*) AS Anzahl
+FROM `tt_content` WHERE CType='list' AND list_type='news_pi1' AND deleted=0
+GROUP BY ActionValue;
+
+SELECT uid, pid, pi_flexform, ExtractValue(pi_flexform, '//field[@index="switchableControllerActions"]/value') AS ActionValue
+FROM `tt_content` WHERE CType='list' AND list_type='news_pi1' AND deleted=0;
 ```
 
 ## SOLR
