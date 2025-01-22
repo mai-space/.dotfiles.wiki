@@ -34,7 +34,7 @@ typo3cms database:export -c Default -e 'cf_*' -e 'cache_*' -e '[bf]e_sessions' -
 ### Import 
 
 ```bash
-gzip -d backup-20100910164109.sql.gz => .sql
+gzip -d backup-20100910164109.sql.gz
 ```
 ```bash
 mysql --host=host --user=user -p dbname < 2022-08-11-db-for-dev.sql
