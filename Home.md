@@ -81,3 +81,8 @@ FROM `tt_content` WHERE CType='list' AND list_type='news_pi1' AND deleted=0;
 ```bash
 sudo chmod -R 777 .ddev/solr
 ```
+
+## Release
+
+git log --since="2025/01/24 21:46:04" --until="2025/02/27 12:18:18" --abbrev-commit --pretty='%ad %s (Commit %h by %an)' \
+    --date=short | egrep '(\[FEATURE|BUGFIX|REMOVAL\])+'`
